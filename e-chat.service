@@ -1,0 +1,12 @@
+[Unit]
+Description=e-chat server
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/e-chat
+ExecStart=/usr/bin/java -cp e-chat.jar Server
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
