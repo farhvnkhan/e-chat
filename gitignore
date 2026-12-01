@@ -1,0 +1,5 @@
+out/
+*.jar
+admin.txt
+version.txt
+update/
