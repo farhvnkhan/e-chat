@@ -46,6 +46,14 @@ echo -n 'NewPassword' | sha256sum | cut -d' ' -f1 > ~/e-chat/admin.txt
 ```
 It works right away, no restart needed.
 
+## Setting the encryption key
+
+Make a random secret on the server:
+```
+openssl rand -hex 32 > ~/e-chat/key.txt && chmod 600 ~/e-chat/key.txt && sudo systemctl restart e-chat
+```
+Put the same `key.txt` next to `e-chat.jar` for every client. Clients without it can't connect or auto-update, so publish the new version and let everyone update **before** adding the key.
+
 ## Giving the chat to friends
 
-Send them `e-chat.jar` and `start.bat` in a folder. They install Java (https://adoptium.net) and double-click `start.bat`.
+Send them `e-chat.jar`, `start.bat` and `key.txt` in a folder, privately. They install Java (https://adoptium.net) and double-click `start.bat`.

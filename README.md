@@ -109,7 +109,7 @@ Double-click `start.bat` two or three times to open a few chat windows and talk 
 
 ## Limitations and what I'd do next
 
-- **The AES key is hardcoded** and shared by everyone. That stops someone listening on the Wi-Fi, but anyone who decompiles the jar can find the key. It's also not end-to-end: the server can read every message. Next step: use TLS, so each connection agrees on its own key.
+- **Everyone shares one AES key**, read from `key.txt`. Without that file it falls back to a default key that's public in this repo, so that's only for local testing. It's also not end-to-end: the server can read every message. Next step: use TLS, so each connection agrees on its own key.
 - **Bans and chat history only live in memory**, so a server restart clears them. Next step: save them to a file.
 - **Banning by IP** also blocks other people on the same network.
 - **Emojis show in one colour**, because Swing can't draw colour emojis.
