@@ -7,7 +7,7 @@ public class AdminCommand implements Command {
 
     public void execute(ClientHandler sender, String password, Server server) throws Exception {
         String savedHash = new String(Files.readAllBytes(Paths.get("admin.txt"))).trim();
-        if (hash(password).equals(savedHash)) {
+        if (MessageDigest.isEqual(hash(password).getBytes("UTF-8"), savedHash.getBytes("UTF-8"))) {   // constant time compare
             User user = sender.getUser();
             sender.setUser(new Admin(user.getName(), user.getIp(), user.getCountry()));
             sender.send(new SystemMessage("You are now admin"));
