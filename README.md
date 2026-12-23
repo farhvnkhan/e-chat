@@ -1,6 +1,6 @@
 # e-chat
 
-A small encrypted group chat I wrote in plain Java to practise object-oriented design, networking and threads. No frameworks, no external libraries: just sockets, Swing and `javax.crypto`, in 18 small classes (about 570 lines).
+A small encrypted group chat I wrote in plain Java to practise object-oriented design, networking and threads. No frameworks, no external libraries: just sockets, Swing and `javax.crypto`, in 18 small classes (about 590 lines). It's a practice project, and I keep coming back to it to get better at Java.
 
 ![screenshot](screenshot.png)
 
@@ -9,7 +9,7 @@ A small encrypted group chat I wrote in plain Java to practise object-oriented d
 - Every message is encrypted with AES-128-GCM
 - Admin commands (kick, ban) behind a SHA-256-hashed password
 - Built-in auto-update: clients download the new version on their own
-- Clean OOP structure: adding a new `/command` means writing one class
+- Adding a new `/command` means writing one class and registering it in `Server`
 
 **Tech:** Java 8+, Swing, TCP sockets, `javax.crypto`, `HttpURLConnection`, systemd (for running the server on a Linux VM)
 
@@ -49,7 +49,7 @@ Each client keeps one TCP connection open to the server. The server starts a `Cl
 
 ### Encryption
 
-`Encryptor` uses AES-128 in GCM mode. Every message gets a fresh random 12-byte IV, so the same text never looks the same twice on the network. The IV is sent in front of the encrypted bytes, and the whole thing is sent as Base64. GCM also notices if a message was changed on the way.
+`Encryptor` uses AES-128 in GCM mode. Every message gets a fresh random 12-byte IV, so the same text never looks the same twice on the network. The IV is sent in front of the encrypted bytes, and the whole thing is sent as Base64. GCM also notices if a message was changed on the way. The key comes from `key.txt`, which stays off GitHub ([how to set it](DEPLOY.md#setting-the-encryption-key)).
 
 ### Admin login
 
